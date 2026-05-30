@@ -1,0 +1,2201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LeapStart Community</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0b0f;
+    --surface: #12141a;
+    --surface2: #1a1d26;
+    --border: #252836;
+    --accent: #6c63ff;
+    --accent2: #00d4aa;
+    --accent3: #ff6b6b;
+    --accent4: #ffd166;
+    --text: #e8eaf0;
+    --text-dim: #7a7f95;
+    --text-muted: #3d4157;
+    --glow: rgba(108,99,255,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 64px;
+    background: rgba(10,11,15,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    background: linear-gradient(135deg, #6c63ff, #00d4aa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    letter-spacing: -0.5px;
+    cursor: default;
+    user-select: none;
+  }
+
+  .nav-links {
+    display: flex; gap: 0.5rem;
+  }
+
+  .nav-links a {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--text-dim);
+    text-decoration: none;
+    padding: 0.45rem 1rem;
+    border-radius: 8px;
+    transition: all 0.25s ease;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+  }
+
+  .nav-links a:hover {
+    color: #fff;
+    background: rgba(108,99,255,0.18);
+  }
+
+  .nav-links a.active {
+    color: #fff;
+    background: rgba(108,99,255,0.18);
+    box-shadow: inset 0 -2px 0 var(--accent);
+  }
+
+  .nav-right {
+    display: flex; gap: 0.75rem; align-items: center;
+  }
+
+  .btn-sm {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem; font-weight: 600;
+    padding: 0.4rem 1.1rem;
+    border-radius: 8px; cursor: pointer;
+    border: none; transition: all 0.2s;
+  }
+
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+  }
+
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), #8b84ff);
+    color: #fff;
+  }
+
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(108,99,255,0.4); }
+
+  /* ─── PAGES ─── */
+  .page { display: none; padding-top: 64px; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ─── HERO / DASHBOARD ─── */
+  .hero {
+    padding: 3rem 2.5rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 2rem;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .welcome-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(108,99,255,0.1);
+    border: 1px solid rgba(108,99,255,0.3);
+    border-radius: 100px;
+    padding: 0.3rem 0.9rem;
+    font-size: 0.75rem; font-weight: 500; color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.8rem; font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 0.75rem;
+  }
+
+  .hero h1 span {
+    background: linear-gradient(135deg, #6c63ff, #00d4aa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .hero p {
+    color: var(--text-dim);
+    font-size: 1rem; line-height: 1.65;
+    max-width: 520px;
+    margin-bottom: 2rem;
+  }
+
+  .stats-row {
+    display: flex; gap: 1.5rem; margin-bottom: 2rem;
+  }
+
+  .stat-chip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.9rem 1.3rem;
+    text-align: center;
+  }
+
+  .stat-chip .val {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem; font-weight: 800;
+    color: var(--accent2);
+    line-height: 1;
+  }
+
+  .stat-chip .lbl { font-size: 0.72rem; color: var(--text-dim); margin-top: 0.2rem; }
+
+  .attendance-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .attendance-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1px;
+    color: var(--text-dim); margin-bottom: 1.2rem;
+  }
+
+  .ring-wrap { position: relative; display: inline-block; margin-bottom: 1rem; }
+  .ring-wrap svg { transform: rotate(-90deg); }
+
+  .ring-center {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+
+  .ring-center .pct {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem; font-weight: 800; color: var(--accent2);
+    line-height: 1;
+  }
+
+  .ring-center .sub { font-size: 0.65rem; color: var(--text-dim); }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem; font-weight: 700;
+    margin-bottom: 1.2rem; color: var(--text);
+  }
+
+  .subjects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+    max-width: 1280px; margin: 0 auto 2rem;
+    padding: 0 2.5rem;
+  }
+
+  .subject-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.2rem 1.4rem;
+    transition: all 0.25s;
+    cursor: pointer;
+    position: relative; overflow: hidden;
+  }
+
+  .subject-card:hover {
+    border-color: rgba(108,99,255,0.4);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  }
+
+  .subj-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 0.8rem;
+  }
+
+  .subj-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+
+  .subj-pct {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem; font-weight: 800;
+  }
+
+  .subj-name { font-size: 0.9rem; font-weight: 500; margin-bottom: 0.15rem; }
+  .subj-meta { font-size: 0.72rem; color: var(--text-dim); }
+
+  .progress-bar {
+    height: 6px; border-radius: 99px;
+    background: var(--surface2);
+    margin-top: 0.9rem; overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%; border-radius: 99px;
+    transition: width 1s cubic-bezier(.25,.8,.25,1);
+  }
+
+  /* ─── ATTENDANCE PAGE ─── */
+  .page-inner {
+    max-width: 1280px; margin: 0 auto;
+    padding: 2.5rem 2.5rem;
+  }
+
+  .page-header { margin-bottom: 2rem; }
+
+  .page-header h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem; font-weight: 800;
+    margin-bottom: 0.3rem;
+  }
+
+  .page-header p { color: var(--text-dim); font-size: 0.9rem; }
+
+  .att-table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px; overflow: hidden;
+  }
+
+  table { width: 100%; border-collapse: collapse; }
+
+  thead th {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.75rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.8px;
+    color: var(--text-dim);
+    padding: 1rem 1.4rem;
+    background: var(--surface2);
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  tbody tr { border-bottom: 1px solid var(--border); transition: background 0.15s; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: rgba(108,99,255,0.06); }
+  tbody td { padding: 0.9rem 1.4rem; font-size: 0.88rem; }
+
+  .badge {
+    display: inline-block;
+    padding: 0.25rem 0.65rem;
+    border-radius: 100px;
+    font-size: 0.7rem; font-weight: 600;
+    font-family: 'Syne', sans-serif;
+  }
+
+  .badge-green { background: rgba(0,212,170,0.12); color: #00d4aa; }
+  .badge-yellow { background: rgba(255,209,102,0.12); color: #ffd166; }
+  .badge-red { background: rgba(255,107,107,0.12); color: #ff6b6b; }
+
+  /* ─── CHAT PAGE ─── */
+  .chat-layout {
+    display: grid; grid-template-columns: 260px 1fr;
+    height: calc(100vh - 64px);
+  }
+
+  .chat-sidebar {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 1.5rem 1rem;
+    overflow-y: auto;
+  }
+
+  .chat-sidebar h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.75rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.8px;
+    color: var(--text-dim); margin-bottom: 0.8rem;
+    padding: 0 0.5rem;
+  }
+
+  .channel {
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: 8px; cursor: pointer;
+    font-size: 0.86rem; color: var(--text-dim);
+    transition: all 0.15s;
+    margin-bottom: 0.15rem;
+  }
+
+  .channel:hover, .channel.active {
+    background: rgba(108,99,255,0.12);
+    color: var(--text);
+  }
+
+  .channel.active { color: var(--accent); }
+  .channel-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+  .online-badge {
+    margin-left: auto; font-size: 0.65rem;
+    background: rgba(0,212,170,0.15); color: var(--accent2);
+    padding: 0.1rem 0.4rem; border-radius: 99px;
+  }
+
+  .chat-main { display: flex; flex-direction: column; overflow: hidden; }
+
+  .chat-topbar {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 1rem;
+    flex-shrink: 0;
+  }
+
+  .chat-topbar h4 { font-family: 'Syne', sans-serif; font-weight: 700; }
+  .chat-topbar span { font-size: 0.8rem; color: var(--text-dim); }
+
+  .messages {
+    flex: 1; overflow-y: auto; padding: 1.5rem;
+    display: flex; flex-direction: column; gap: 1.2rem;
+  }
+
+  .message { display: flex; gap: 0.9rem; }
+
+  .msg-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; font-weight: 700;
+    flex-shrink: 0; margin-top: 2px;
+  }
+
+  .msg-content .author {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.82rem; font-weight: 700; margin-bottom: 0.25rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+
+  .msg-content .author .time { font-size: 0.68rem; color: var(--text-dim); font-weight: 400; font-family: 'DM Sans', sans-serif; }
+
+  .msg-bubble {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px 12px 12px 12px;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.87rem; line-height: 1.5;
+    max-width: 520px;
+    color: var(--text);
+  }
+
+  .msg-bubble.own {
+    background: rgba(108,99,255,0.15);
+    border-color: rgba(108,99,255,0.2);
+    border-radius: 12px 4px 12px 12px;
+    margin-left: auto;
+  }
+
+  .message.own { flex-direction: row-reverse; }
+  .message.own .msg-content { text-align: right; }
+  .message.own .msg-content .author { flex-direction: row-reverse; }
+
+  .chat-input-area {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    flex-shrink: 0;
+  }
+
+  .chat-input-box {
+    display: flex; align-items: center; gap: 0.75rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.6rem 1rem;
+    transition: border-color 0.2s;
+  }
+
+  .chat-input-box:focus-within { border-color: var(--accent); }
+
+  .chat-input-box input {
+    flex: 1; background: none; border: none; outline: none;
+    color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
+  }
+
+  .chat-input-box input::placeholder { color: var(--text-muted); }
+
+  .send-btn {
+    background: var(--accent); border: none; cursor: pointer;
+    width: 32px; height: 32px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; transition: all 0.2s; flex-shrink: 0;
+  }
+
+  .send-btn:hover { background: #8b84ff; transform: scale(1.05); }
+
+  /* ─── AI TOOLS PAGE ─── */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .tool-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 1.6rem;
+    transition: all 0.25s;
+    cursor: pointer;
+    position: relative; overflow: hidden;
+  }
+
+  .tool-card::after {
+    content: '';
+    position: absolute;
+    inset: 0; opacity: 0;
+    transition: opacity 0.25s;
+    background: radial-gradient(circle at 70% 20%, rgba(108,99,255,0.08), transparent 70%);
+    pointer-events: none;
+  }
+
+  .tool-card:hover { border-color: rgba(108,99,255,0.4); transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.35); }
+  .tool-card:hover::after { opacity: 1; }
+
+  .tool-icon {
+    width: 48px; height: 48px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 1rem;
+  }
+
+  .tool-card h3 { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .tool-card p { font-size: 0.82rem; color: var(--text-dim); line-height: 1.55; margin-bottom: 1.2rem; }
+
+  .tool-tag {
+    display: inline-block; padding: 0.2rem 0.6rem;
+    border-radius: 6px; font-size: 0.68rem; font-weight: 600;
+    font-family: 'Syne', sans-serif; letter-spacing: 0.3px;
+  }
+
+  .tool-launch {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 1.2rem;
+  }
+
+  .btn-tool {
+    font-family: 'Syne', sans-serif; font-size: 0.78rem; font-weight: 700;
+    padding: 0.45rem 1rem; border-radius: 8px; cursor: pointer; border: none;
+    transition: all 0.2s;
+  }
+
+  .btn-tool:hover { transform: translateY(-1px); opacity: 0.9; }
+
+  /* ─── AI CHAT ASSISTANT ─── */
+  .ai-chat-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px; overflow: hidden;
+    display: flex; flex-direction: column; height: 420px;
+  }
+
+  .ai-chat-header {
+    padding: 1rem 1.4rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 0.75rem;
+    background: var(--surface2);
+    flex-shrink: 0;
+  }
+
+  .ai-indicator {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent2);
+    box-shadow: 0 0 8px var(--accent2);
+    animation: pulse 2s infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+  .ai-messages { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem; }
+
+  .ai-msg {
+    padding: 0.6rem 0.9rem;
+    border-radius: 10px;
+    font-size: 0.84rem; line-height: 1.5;
+    max-width: 80%;
+    word-break: break-word;
+  }
+
+  .ai-msg.bot { background: rgba(108,99,255,0.12); border: 1px solid rgba(108,99,255,0.2); align-self: flex-start; }
+  .ai-msg.user { background: var(--surface2); border: 1px solid var(--border); align-self: flex-end; color: var(--text-dim); }
+
+  .ai-input-row {
+    padding: 0.75rem 1rem;
+    border-top: 1px solid var(--border);
+    display: flex; gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .ai-input-row input {
+    flex: 1; background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 0.5rem 0.8rem;
+    color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 0.84rem;
+    outline: none; transition: border-color 0.2s;
+  }
+
+  .ai-input-row input:focus { border-color: var(--accent); }
+  .ai-input-row input::placeholder { color: var(--text-muted); }
+
+  .ai-send {
+    background: linear-gradient(135deg, var(--accent), #8b84ff);
+    border: none; border-radius: 8px; cursor: pointer;
+    width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 0.9rem; transition: all 0.2s;
+    flex-shrink: 0;
+  }
+
+  .ai-send:hover { transform: scale(1.05); box-shadow: 0 4px 12px rgba(108,99,255,0.4); }
+
+  /* ─── CALENDAR PAGE ─── */
+  .calendar-layout {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 2rem;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 2.5rem 2.5rem;
+  }
+
+  .cal-header {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    margin-bottom: 1.5rem;
+    gap: 1rem;
+  }
+
+  .cal-header h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem; font-weight: 800;
+  }
+
+  .cal-nav-btns { display: flex; gap: 0.5rem; align-items: center; }
+
+  .cal-nav-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    min-width: 36px; height: 36px;
+    padding: 0 0.5rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; color: var(--text-dim);
+    font-size: 1rem; transition: all 0.2s;
+    font-family: 'Syne', sans-serif; font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .cal-nav-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .cal-grid {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+  }
+
+  .cal-weekdays {
+    display: grid; grid-template-columns: repeat(7, 1fr);
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cal-wd {
+    padding: 0.75rem 0;
+    text-align: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.72rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.8px;
+    color: var(--text-dim);
+  }
+
+  .cal-days {
+    display: grid; grid-template-columns: repeat(7, 1fr);
+  }
+
+  .cal-day {
+    min-height: 90px;
+    padding: 0.5rem;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.15s;
+    position: relative;
+  }
+
+  .cal-day:nth-child(7n) { border-right: none; }
+  .cal-day:hover { background: rgba(108,99,255,0.06); }
+  .cal-day.today { background: rgba(108,99,255,0.08); }
+  .cal-day.today .day-num {
+    background: var(--accent); color: #fff; border-radius: 50%;
+  }
+  .cal-day.selected { background: rgba(108,99,255,0.12); }
+  .cal-day.other-month .day-num { color: var(--text-muted); }
+
+  .day-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.82rem; font-weight: 700;
+    width: 26px; height: 26px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 0.3rem;
+  }
+
+  .cal-event {
+    font-size: 0.65rem;
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    margin-bottom: 0.2rem;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .ev-purple { background: rgba(108,99,255,0.2); color: #a78bfa; }
+  .ev-green  { background: rgba(0,212,170,0.15); color: #00d4aa; }
+  .ev-yellow { background: rgba(255,209,102,0.15); color: #ffd166; }
+  .ev-red    { background: rgba(255,107,107,0.15); color: #ff6b6b; }
+  .ev-blue   { background: rgba(56,189,248,0.15); color: #38bdf8; }
+
+  .cal-sidebar { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .mini-cal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.2rem;
+  }
+
+  .mini-cal h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem; font-weight: 700;
+    margin-bottom: 1rem; color: var(--text);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .mini-grid {
+    display: grid; grid-template-columns: repeat(7, 1fr);
+    gap: 2px; text-align: center;
+  }
+
+  .mini-wd {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.6rem; font-weight: 700;
+    color: var(--text-muted); padding: 0.2rem 0;
+  }
+
+  .mini-day {
+    font-size: 0.72rem; padding: 0.25rem 0;
+    border-radius: 6px; cursor: pointer;
+    color: var(--text-dim); transition: all 0.15s;
+    line-height: 1.6;
+  }
+
+  .mini-day:hover { background: rgba(108,99,255,0.15); color: var(--accent); }
+  .mini-day.today { background: var(--accent); color: #fff; border-radius: 50%; }
+  .mini-day.other { color: var(--text-muted); }
+  .mini-day.has-event { position: relative; }
+  .mini-day.has-event::after {
+    content: '';
+    display: block;
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--accent2);
+    margin: 0 auto;
+  }
+
+  .events-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.2rem;
+    flex: 1;
+  }
+
+  .events-panel h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem; font-weight: 700;
+    margin-bottom: 1rem; color: var(--text);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .event-item {
+    display: flex; gap: 0.75rem; align-items: flex-start;
+    padding: 0.75rem;
+    border-radius: 10px;
+    margin-bottom: 0.5rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    transition: all 0.15s;
+    cursor: pointer;
+  }
+
+  .event-item:hover { border-color: rgba(108,99,255,0.3); background: rgba(108,99,255,0.05); }
+
+  .event-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+
+  .event-info .ev-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem; font-weight: 700;
+    margin-bottom: 0.15rem;
+  }
+
+  .event-info .ev-time { font-size: 0.7rem; color: var(--text-dim); }
+
+  .add-event-btn {
+    width: 100%;
+    background: rgba(108,99,255,0.1);
+    border: 1px dashed rgba(108,99,255,0.3);
+    border-radius: 10px;
+    padding: 0.65rem;
+    color: var(--accent);
+    font-family: 'Syne', sans-serif;
+    font-size: 0.78rem; font-weight: 700;
+    cursor: pointer; transition: all 0.2s;
+    margin-top: 0.5rem;
+  }
+
+  .add-event-btn:hover { background: rgba(108,99,255,0.18); border-style: solid; }
+
+  .cal-legend {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    margin-bottom: 1.2rem;
+  }
+
+  .legend-item {
+    display: flex; align-items: center; gap: 0.4rem;
+    font-size: 0.72rem; color: var(--text-dim);
+  }
+
+  .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+  /* ─── MODAL (shared) ─── */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.7); backdrop-filter: blur(4px);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity 0.2s;
+  }
+
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+    width: 420px;
+    max-width: calc(100vw - 2rem);
+    transform: translateY(20px); transition: transform 0.25s;
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
+  }
+
+  .modal-overlay.open .modal { transform: translateY(0); }
+
+  .modal h3 {
+    font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 800;
+    margin-bottom: 1.5rem;
+  }
+
+  .form-group { margin-bottom: 1rem; }
+
+  .form-group label {
+    display: block;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.72rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    color: var(--text-dim); margin-bottom: 0.4rem;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.6rem 0.9rem;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif; font-size: 0.86rem;
+    outline: none; transition: border-color 0.2s;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--accent); }
+
+  .form-group select option { background: #1a1d26; color: var(--text); }
+
+  .modal-actions { display: flex; gap: 0.75rem; margin-top: 1.5rem; justify-content: flex-end; }
+
+  /* ─── JOIN MODAL EXTRAS ─── */
+  .join-success {
+    text-align: center;
+    padding: 1rem 0;
+  }
+
+  .join-success .success-icon {
+    font-size: 3rem;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+
+  .join-success h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem; font-weight: 800;
+    color: var(--accent2);
+    margin-bottom: 0.5rem;
+  }
+
+  .join-success p {
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+
+  .join-terms {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 1rem;
+    line-height: 1.5;
+  }
+
+  .join-terms a { color: var(--accent); text-decoration: none; }
+  .join-terms a:hover { text-decoration: underline; }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
+  .divider { height: 1px; background: var(--border); margin: 0 2.5rem 2rem; }
+
+  /* ─── RESPONSIVE ─── */
+  @media(max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .calendar-layout { grid-template-columns: 1fr; }
+    .cal-sidebar { display: none; }
+  }
+
+  @media(max-width: 768px) {
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+    .chat-layout { grid-template-columns: 1fr; }
+    .chat-sidebar { display: none; }
+    .hero { padding: 2rem 1rem 1rem; }
+    .subjects-grid { padding: 0 1rem; }
+    .page-inner { padding: 1.5rem 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAVBAR ─── -->
+<nav>
+  <div class="nav-logo">LeapStart</div>
+  <div class="nav-links">
+    <a onclick="showPage('dashboard')" id="nav-dashboard" class="active">🏠 Dashboard</a>
+    <a onclick="showPage('attendance')" id="nav-attendance">📅 Attendance</a>
+    <a onclick="showPage('calendar')" id="nav-calendar">🗓️ Calendar</a>
+    <a onclick="showPage('chat')" id="nav-chat">💬 Community Chat</a>
+    <a onclick="showPage('aitools')" id="nav-aitools">🤖 AI Tools</a>
+  </div>
+  <div class="nav-right">
+    <button class="btn-sm btn-ghost" onclick="openSignInModal()">Sign In</button>
+    <!-- UPDATED: Join Community button now opens the join modal -->
+    <button class="btn-sm btn-primary" onclick="openJoinModal()">Join Community</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════
+     PAGE 1 — DASHBOARD
+═══════════════════════════════════════ -->
+<div class="page active" id="page-dashboard">
+  <div class="hero">
+    <div>
+      <div class="welcome-tag">✦ Welcome back, Eswar 👋</div>
+      <h1>Your Learning<br><span>Hub is Live</span></h1>
+      <p>Track your attendance, engage with peers, and supercharge your study sessions with AI-powered tools — all in one place.</p>
+      <div class="stats-row">
+        <div class="stat-chip"><div class="val">6</div><div class="lbl">Subjects</div></div>
+        <div class="stat-chip"><div class="val">248</div><div class="lbl">Members</div></div>
+        <div class="stat-chip"><div class="val">82%</div><div class="lbl">Avg Attendance</div></div>
+        <div class="stat-chip"><div class="val">12</div><div class="lbl">AI Tools</div></div>
+      </div>
+    </div>
+    <div class="attendance-card">
+      <h3>Overall Attendance</h3>
+      <div class="ring-wrap">
+        <svg width="160" height="160" viewBox="0 0 160 160">
+          <circle cx="80" cy="80" r="65" fill="none" stroke="#1a1d26" stroke-width="14"/>
+          <circle cx="80" cy="80" r="65" fill="none" stroke="url(#grad)" stroke-width="14"
+            stroke-dasharray="408.4" stroke-dashoffset="73.5" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#6c63ff"/>
+              <stop offset="100%" stop-color="#00d4aa"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="ring-center">
+          <div class="pct">82%</div>
+          <div class="sub">attendance</div>
+        </div>
+      </div>
+      <p style="font-size:0.78rem;color:var(--text-dim);line-height:1.5">You need <b style="color:#ffd166">3 more classes</b> to reach 85% threshold this semester.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div style="padding:0 2.5rem;max-width:1280px;margin:0 auto;">
+    <p class="section-title">📚 Your Subjects</p>
+  </div>
+
+  <div class="subjects-grid">
+    <div class="subject-card">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#6c63ff,#8b84ff);border-radius:16px 16px 0 0"></div>
+      <div class="subj-header">
+        <div class="subj-icon" style="background:rgba(108,99,255,0.15)">🧮</div>
+        <div class="subj-pct" style="color:#6c63ff">88%</div>
+      </div>
+      <div class="subj-name">Data Structures &amp; Algorithms</div>
+      <div class="subj-meta">44/50 classes attended · Prof. Sharma</div>
+      <div class="progress-bar"><div class="progress-fill" style="width:88%;background:linear-gradient(90deg,#6c63ff,#8b84ff)"></div></div>
+    </div>
+    <div class="subject-card">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#00d4aa,#00b890);border-radius:16px 16px 0 0"></div>
+      <div class="subj-header">
+        <div class="subj-icon" style="background:rgba(0,212,170,0.12)">🌐</div>
+        <div class="subj-pct" style="color:#00d4aa">92%</div>
+      </div>
+      <div class="subj-name">Web Development</div>
+      <div class="subj-meta">46/50 classes attended · Prof. Reddy</div>
+      <div class="progress-bar"><div class="progress-fill" style="width:92%;background:linear-gradient(90deg,#00d4aa,#00b890)"></div></div>
+    </div>
+    <div class="subject-card">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#ffd166,#ffb830);border-radius:16px 16px 0 0"></div>
+      <div class="subj-header">
+        <div class="subj-icon" style="background:rgba(255,209,102,0.12)">🧠</div>
+        <div class="subj-pct" style="color:#ffd166">75%</div>
+      </div>
+      <div class="subj-name">Machine Learning</div>
+      <div class="subj-meta">38/50 classes attended · Prof. Nair</div>
+      <div class="progress-bar"><div class="progress-fill" style="width:75%;background:linear-gradient(90deg,#ffd166,#ffb830)"></div></div>
+    </div>
+    <div class="subject-card">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#ff6b6b,#ff4848);border-radius:16px 16px 0 0"></div>
+      <div class="subj-header">
+        <div class="subj-icon" style="background:rgba(255,107,107,0.12)">🗄️</div>
+        <div class="subj-pct" style="color:#ff6b6b">68%</div>
+      </div>
+      <div class="subj-name">Database Management</div>
+      <div class="subj-meta">34/50 classes attended · Prof. Verma</div>
+      <div class="progress-bar"><div class="progress-fill" style="width:68%;background:linear-gradient(90deg,#ff6b6b,#ff4848)"></div></div>
+    </div>
+    <div class="subject-card">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#a78bfa,#7c3aed);border-radius:16px 16px 0 0"></div>
+      <div class="subj-header">
+        <div class="subj-icon" style="background:rgba(167,139,250,0.12)">🔐</div>
+        <div class="subj-pct" style="color:#a78bfa">80%</div>
+      </div>
+      <div class="subj-name">Cyber Security</div>
+      <div class="subj-meta">40/50 classes attended · Prof. Pillai</div>
+      <div class="progress-bar"><div class="progress-fill" style="width:80%;background:linear-gradient(90deg,#a78bfa,#7c3aed)"></div></div>
+    </div>
+    <div class="subject-card">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#38bdf8,#0ea5e9);border-radius:16px 16px 0 0"></div>
+      <div class="subj-header">
+        <div class="subj-icon" style="background:rgba(56,189,248,0.12)">☁️</div>
+        <div class="subj-pct" style="color:#38bdf8">85%</div>
+      </div>
+      <div class="subj-name">Cloud Computing</div>
+      <div class="subj-meta">43/50 classes attended · Prof. Iyer</div>
+      <div class="progress-bar"><div class="progress-fill" style="width:85%;background:linear-gradient(90deg,#38bdf8,#0ea5e9)"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PAGE 2 — ATTENDANCE
+═══════════════════════════════════════ -->
+<div class="page" id="page-attendance">
+  <div class="page-inner">
+    <div class="page-header">
+      <h2>📅 Attendance Tracker</h2>
+      <p>Detailed view of your class attendance across all subjects this semester</p>
+    </div>
+    <div style="display:flex;gap:1rem;margin-bottom:2rem;flex-wrap:wrap">
+      <div class="stat-chip"><div class="val" style="color:#00d4aa">245</div><div class="lbl">Total Classes</div></div>
+      <div class="stat-chip"><div class="val" style="color:#6c63ff">201</div><div class="lbl">Attended</div></div>
+      <div class="stat-chip"><div class="val" style="color:#ff6b6b">44</div><div class="lbl">Missed</div></div>
+      <div class="stat-chip"><div class="val" style="color:#ffd166">82%</div><div class="lbl">Overall %</div></div>
+    </div>
+    <div class="att-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>Faculty</th>
+            <th>Total Classes</th>
+            <th>Attended</th>
+            <th>Missed</th>
+            <th>Percentage</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div style="display:flex;align-items:center;gap:0.6rem">
+                <span style="font-size:1.1rem">🧮</span>
+                <div>
+                  <div style="font-weight:500">Data Structures &amp; Algorithms</div>
+                  <div style="font-size:0.72rem;color:var(--text-dim)">CSE-301</div>
+                </div>
+              </div>
+            </td>
+            <td style="color:var(--text-dim)">Prof. Sharma</td>
+            <td>50</td>
+            <td style="color:#00d4aa;font-weight:600">44</td>
+            <td style="color:#ff6b6b">6</td>
+            <td>
+              <div style="display:flex;align-items:center;gap:0.6rem">
+                <div style="width:80px;height:6px;background:var(--surface2);border-radius:99px;overflow:hidden">
+                  <div style="width:88%;height:100%;background:linear-gradient(90deg,#6c63ff,#8b84ff);border-radius:99px"></div>
+                </div>
+                <span style="font-family:'Syne',sans-serif;font-weight:700;color:#6c63ff">88%</span>
+              </div>
+            </td>
+            <td><span class="badge badge-green">✓ Good</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div style="display:flex;align-items:center;gap:0.6rem">
+                <span style="font-size:1.1rem">🌐</span>
+                <div>
+                  <div style="font-weight:500">Web Development</div>
+                  <div style="font-size:0.72rem;color:var(--text-dim)">CSE-402</div>
+                </div>
+              </div>
+            </td>
+            <td style="color:var(--text-dim)">Prof. Reddy</td>
+            <td>50</td>
+            <td style="color:#00d4aa;font-weight:600">46</td>
+            <td style="color:#ff6b6b">4</td>
+            <td>
+              <div style="display:flex;align-items:center;gap:0.6rem">
+                <div style="width:80px;height:6px;background:var(--surface2);border-radius:99px;overflow:hidden">
+                  <div style="width:92%;height:100%;background:linear-gradient(90deg,#00d4aa,#00b890);border-radius:99px"></div>
+                </div>
+                <span style="font-family:'Syne',sans-serif;font-weight:700;color:#00d4aa">92%</span>
+              </div>
+            </td>
+            <td><span class="badge badge-green">✓ Excellent</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div style="display:flex;align-items:center;gap:0.6rem">
+                <span style="font-size:1.1rem">🧠</span>
+                <div>
+                  <div style="font-weight:500">Machine Learning</div>
+                  <div style="font-size:0.72rem;color:var(--text-dim)">CSE-501</div>
+                </div>
+              </div>
+            </td>
+            <td style="color:var(--text-dim)">Prof. Nair</td>
+            <td>50</td>
+            <td style="color:#ffd166;font-weight:600">38</td>
+            <td style="color:#ff6b6b">12</td>
+            <td>
+              <div style="display:flex;align-items:center;gap:0.6rem">
+                <div style="width:80px;height:6px;background:var(--surface2);border-radius:99px;overflow:hidden">
+                  <div style="width:75%;height:100%;background:linear-gradient(90deg,#ffd166,#ffb830);border-radius:99px"></div>
+                </div>
+                <span style="font-family:'Syne',sans-serif;font-weight:700;color:#ffd166">75%</span>
+              </div>
+            </td>
+            <td><span class="badge badge-yellow">⚠ Warning</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div style="display:flex;align-items:center;gap:0.6rem">
+                <span style="font-size:1.1rem">🗄️</span>
+                <div>
+                  <div style="font-weight:500">Database Management</div>
+                  <div style="font-size:0.72rem;color:var(--text-dim)">CSE-303</div>
+                </div>
+              </div>
+            </td>
+            <td style="color:var(--text-dim)">Prof. Verma</td>
+            <td>50</td>
+            <td style="color:#ff6b6b;font-weight:600">34</td>
+            <td style="color:#ff6b6b">16</td>
+            <td>
+              <div style="display:flex;align-items:center;gap:0.6rem">
+                <div style="width:80px;height:6px;background:var(--surface2);border-radius:99px;overflow:hidden">
+                  <div style="width:68%;height:100%;background:linear-gradient(90deg,#ff6b6b,#ff4848);border-radius:99px"></div>
+                </div>
+                <span style="font-family:'Syne',sans-serif;font-weight:700;color:#ff6b6b">68%</span>
+              </div>
+            </td>
+            <td><span class="badge badge-red">✗ Critical</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div style="display:flex;align-items:center;gap:0.6rem">
+                <span style="font-size:1.1rem">🔐</span>
+                <div>
+                  <div style="font-weight:500">Cyber Security</div>
+                  <div style="font-size:0.72rem;color:var(--text-dim)">CSE-404</div>
+                </div>
+              </div>
+            </td>
+            <td style="color:var(--text-dim)">Prof. Pillai</td>
+            <td>50</td>
+            <td style="color:#00d4aa;font-weight:600">40</td>
+            <td style="color:#ff6b6b">10</td>
+            <td>
+              <div style="display:flex;align-items:center;gap:0.6rem">
+                <div style="width:80px;height:6px;background:var(--surface2);border-radius:99px;overflow:hidden">
+                  <div style="width:80%;height:100%;background:linear-gradient(90deg,#a78bfa,#7c3aed);border-radius:99px"></div>
+                </div>
+                <span style="font-family:'Syne',sans-serif;font-weight:700;color:#a78bfa">80%</span>
+              </div>
+            </td>
+            <td><span class="badge badge-green">✓ Good</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div style="display:flex;align-items:center;gap:0.6rem">
+                <span style="font-size:1.1rem">☁️</span>
+                <div>
+                  <div style="font-weight:500">Cloud Computing</div>
+                  <div style="font-size:0.72rem;color:var(--text-dim)">CSE-502</div>
+                </div>
+              </div>
+            </td>
+            <td style="color:var(--text-dim)">Prof. Iyer</td>
+            <td>45</td>
+            <td style="color:#00d4aa;font-weight:600">38</td>
+            <td style="color:#ff6b6b">7</td>
+            <td>
+              <div style="display:flex;align-items:center;gap:0.6rem">
+                <div style="width:80px;height:6px;background:var(--surface2);border-radius:99px;overflow:hidden">
+                  <div style="width:85%;height:100%;background:linear-gradient(90deg,#38bdf8,#0ea5e9);border-radius:99px"></div>
+                </div>
+                <span style="font-family:'Syne',sans-serif;font-weight:700;color:#38bdf8">85%</span>
+              </div>
+            </td>
+            <td><span class="badge badge-green">✓ Good</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="margin-top:1.5rem;background:rgba(255,209,102,0.08);border:1px solid rgba(255,209,102,0.2);border-radius:12px;padding:1rem 1.4rem;display:flex;align-items:center;gap:0.75rem">
+      <span style="font-size:1.2rem">⚠️</span>
+      <div>
+        <div style="font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:700;color:#ffd166;margin-bottom:0.2rem">Minimum Attendance Required: 75%</div>
+        <div style="font-size:0.8rem;color:var(--text-dim)">Database Management is below threshold. Attend at least <b style="color:#ffd166">4 more classes</b> to avoid academic penalty.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PAGE 3 — CALENDAR
+═══════════════════════════════════════ -->
+<div class="page" id="page-calendar">
+  <div class="calendar-layout">
+    <div>
+      <div class="cal-header">
+        <div>
+          <h2 id="calMonthYear">March 2026</h2>
+          <div class="cal-legend" style="margin-top:0.5rem">
+            <div class="legend-item"><div class="legend-dot" style="background:#6c63ff"></div> Class / Lecture</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#ffd166"></div> Quiz / Test</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#ff6b6b"></div> Assignment Due</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#00d4aa"></div> Lab Session</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#38bdf8"></div> Event</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.75rem;flex-shrink:0">
+          <div class="cal-nav-btns">
+            <button class="cal-nav-btn" onclick="changeMonth(-1)">‹</button>
+            <button class="cal-nav-btn" onclick="goToday()">Today</button>
+            <button class="cal-nav-btn" onclick="changeMonth(1)">›</button>
+          </div>
+          <button class="btn-sm btn-primary" onclick="openModal()">+ Add Event</button>
+        </div>
+      </div>
+
+      <div class="cal-grid">
+        <div class="cal-weekdays">
+          <div class="cal-wd">Sun</div>
+          <div class="cal-wd">Mon</div>
+          <div class="cal-wd">Tue</div>
+          <div class="cal-wd">Wed</div>
+          <div class="cal-wd">Thu</div>
+          <div class="cal-wd">Fri</div>
+          <div class="cal-wd">Sat</div>
+        </div>
+        <div class="cal-days" id="calDays"></div>
+      </div>
+    </div>
+
+    <div class="cal-sidebar">
+      <div class="mini-cal">
+        <h4>
+          <span id="miniMonthYear"></span>
+          <div style="display:flex;gap:4px">
+            <button class="cal-nav-btn" style="width:24px;height:24px;font-size:0.7rem;min-width:24px" onclick="changeMonth(-1)">‹</button>
+            <button class="cal-nav-btn" style="width:24px;height:24px;font-size:0.7rem;min-width:24px" onclick="changeMonth(1)">›</button>
+          </div>
+        </h4>
+        <div class="mini-grid" id="miniGrid"></div>
+      </div>
+
+      <div class="events-panel">
+        <h4>
+          <span>📌 Upcoming</span>
+          <span style="font-size:0.7rem;color:var(--text-dim);font-weight:400" id="selectedDateLabel">This week</span>
+        </h4>
+        <div id="upcomingEvents"></div>
+        <button class="add-event-btn" onclick="openModal()">＋ Add New Event</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PAGE 4 — COMMUNITY CHAT
+═══════════════════════════════════════ -->
+<div class="page" id="page-chat">
+  <div class="chat-layout">
+    <div class="chat-sidebar">
+      <h3>Channels</h3>
+      <div class="channel active" onclick="switchChannel(this,'general')">
+        <div class="channel-dot" style="background:#6c63ff"></div># general
+        <span class="online-badge">24</span>
+      </div>
+      <div class="channel" onclick="switchChannel(this,'dsa-help')">
+        <div class="channel-dot" style="background:#00d4aa"></div># dsa-help
+      </div>
+      <div class="channel" onclick="switchChannel(this,'web-dev')">
+        <div class="channel-dot" style="background:#ffd166"></div># web-dev
+      </div>
+      <div class="channel" onclick="switchChannel(this,'ml-and-ai')">
+        <div class="channel-dot" style="background:#a78bfa"></div># ml-and-ai
+        <span class="online-badge">8</span>
+      </div>
+      <div class="channel" onclick="switchChannel(this,'resources')">
+        <div class="channel-dot" style="background:#38bdf8"></div># resources
+      </div>
+      <div class="channel" onclick="switchChannel(this,'off-topic')">
+        <div class="channel-dot" style="background:#ff6b6b"></div># off-topic
+      </div>
+      <h3 style="margin-top:1.5rem">Online — 24</h3>
+      <div style="display:flex;flex-direction:column;gap:0.4rem">
+        <div style="display:flex;align-items:center;gap:0.5rem;padding:0.35rem 0.5rem;font-size:0.8rem">
+          <div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#6c63ff,#8b84ff);display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:700;flex-shrink:0">AR</div>
+          <span>Arjun R.</span>
+          <div style="width:6px;height:6px;border-radius:50%;background:#00d4aa;margin-left:auto;flex-shrink:0"></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.5rem;padding:0.35rem 0.5rem;font-size:0.8rem">
+          <div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#ff6b6b,#ff4848);display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:700;flex-shrink:0">PK</div>
+          <span>Priya K.</span>
+          <div style="width:6px;height:6px;border-radius:50%;background:#00d4aa;margin-left:auto;flex-shrink:0"></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.5rem;padding:0.35rem 0.5rem;font-size:0.8rem">
+          <div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#ffd166,#ffb830);display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:700;flex-shrink:0">VS</div>
+          <span>Vikram S.</span>
+          <div style="width:6px;height:6px;border-radius:50%;background:#00d4aa;margin-left:auto;flex-shrink:0"></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.5rem;padding:0.35rem 0.5rem;font-size:0.8rem;color:var(--text-dim)">
+          <div style="width:28px;height:28px;border-radius:50%;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:700;flex-shrink:0">NM</div>
+          <span>Neha M.</span>
+          <div style="width:6px;height:6px;border-radius:50%;background:var(--text-muted);margin-left:auto;flex-shrink:0"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-main">
+      <div class="chat-topbar">
+        <div>
+          <h4 id="channel-name"># general</h4>
+          <span>LeapStart Community — Open discussion for all members</span>
+        </div>
+      </div>
+      <div class="messages" id="messages">
+        <div class="message">
+          <div class="msg-avatar" style="background:linear-gradient(135deg,#00d4aa,#00b890)">PK</div>
+          <div class="msg-content">
+            <div class="author">Priya K. <span class="time">10:32 AM</span></div>
+            <div class="msg-bubble">Hey everyone! Anyone else finding the ML assignment tough? 😅</div>
+          </div>
+        </div>
+        <div class="message">
+          <div class="msg-avatar" style="background:linear-gradient(135deg,#ffd166,#ffb830)">VS</div>
+          <div class="msg-content">
+            <div class="author">Vikram S. <span class="time">10:34 AM</span></div>
+            <div class="msg-bubble">Yeah the gradient descent part is tricky. I watched 3 YT videos and it finally clicked 😂</div>
+          </div>
+        </div>
+        <div class="message">
+          <div class="msg-avatar" style="background:linear-gradient(135deg,#6c63ff,#8b84ff)">AR</div>
+          <div class="msg-content">
+            <div class="author">Arjun R. <span class="time">10:35 AM</span></div>
+            <div class="msg-bubble">Same! Also try the AI tutor on the AI Tools page — it explains concepts really well. I used it for backpropagation 🔥</div>
+          </div>
+        </div>
+        <div class="message">
+          <div class="msg-avatar" style="background:linear-gradient(135deg,#a78bfa,#7c3aed)">NM</div>
+          <div class="msg-content">
+            <div class="author">Neha M. <span class="time">10:38 AM</span></div>
+            <div class="msg-bubble">Also reminder — DSA quiz is TOMORROW at 11am. Prof Sharma posted the syllabus in resources channel 📚</div>
+          </div>
+        </div>
+        <div class="message own">
+          <div class="msg-avatar" style="background:linear-gradient(135deg,#38bdf8,#0ea5e9)">ME</div>
+          <div class="msg-content">
+            <div class="author">You <span class="time">10:40 AM</span></div>
+            <div class="msg-bubble own">Thanks Neha! Will check it out now. Also the LeapStart AI summarizer is super helpful for revision 🚀</div>
+          </div>
+        </div>
+      </div>
+      <div class="chat-input-area">
+        <div class="chat-input-box">
+          <span style="color:var(--text-muted);font-size:1rem">✏️</span>
+          <input type="text" id="chatInput" placeholder="Message #general..." onkeydown="if(event.key==='Enter')sendMsg()"/>
+          <button class="send-btn" onclick="sendMsg()">➤</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PAGE 5 — AI TOOLS
+═══════════════════════════════════════ -->
+<div class="page" id="page-aitools">
+  <div class="page-inner">
+    <div class="page-header">
+      <h2>🤖 AI Tools</h2>
+      <p>Supercharge your learning with AI-powered study assistants and productivity tools</p>
+    </div>
+    <div class="tools-grid" style="margin-bottom:2.5rem">
+      <div class="tool-card">
+        <div class="tool-icon" style="background:rgba(108,99,255,0.15)">🤖</div>
+        <h3>AI Study Tutor</h3>
+        <p>Ask any academic question and get detailed, step-by-step explanations powered by Claude AI. Great for concepts you're stuck on.</p>
+        <div class="tool-launch">
+          <span class="tool-tag" style="background:rgba(108,99,255,0.1);color:#6c63ff">Powered by Claude</span>
+          <button class="btn-tool" style="background:linear-gradient(135deg,#6c63ff,#8b84ff);color:#fff" onclick="scrollToAI()">Launch →</button>
+        </div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon" style="background:rgba(0,212,170,0.12)">📝</div>
+        <h3>Smart Summarizer</h3>
+        <p>Paste any lecture notes, PDF text or article and get a concise, structured summary with key points highlighted.</p>
+        <div class="tool-launch">
+          <span class="tool-tag" style="background:rgba(0,212,170,0.1);color:#00d4aa">NLP</span>
+          <button class="btn-tool" style="background:linear-gradient(135deg,#00d4aa,#00b890);color:#fff">Use Tool →</button>
+        </div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon" style="background:rgba(255,209,102,0.12)">📊</div>
+        <h3>Attendance Predictor</h3>
+        <p>AI calculates how many classes you can miss while staying above the minimum threshold for each subject.</p>
+        <div class="tool-launch">
+          <span class="tool-tag" style="background:rgba(255,209,102,0.1);color:#ffd166">Analytics</span>
+          <button class="btn-tool" style="background:linear-gradient(135deg,#ffd166,#ffb830);color:#0a0b0f">Predict →</button>
+        </div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon" style="background:rgba(255,107,107,0.12)">🎯</div>
+        <h3>Quiz Generator</h3>
+        <p>Auto-generate MCQs and short answer questions from any topic or pasted syllabus. Test yourself before exams!</p>
+        <div class="tool-launch">
+          <span class="tool-tag" style="background:rgba(255,107,107,0.1);color:#ff6b6b">Assessment</span>
+          <button class="btn-tool" style="background:linear-gradient(135deg,#ff6b6b,#ff4848);color:#fff">Generate →</button>
+        </div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon" style="background:rgba(167,139,250,0.12)">📅</div>
+        <h3>Study Planner</h3>
+        <p>Input your exam schedule and AI builds a personalized revision plan with daily targets and topic priorities.</p>
+        <div class="tool-launch">
+          <span class="tool-tag" style="background:rgba(167,139,250,0.1);color:#a78bfa">Productivity</span>
+          <button class="btn-tool" style="background:linear-gradient(135deg,#a78bfa,#7c3aed);color:#fff">Plan Now →</button>
+        </div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon" style="background:rgba(56,189,248,0.12)">💡</div>
+        <h3>Concept Mind Map</h3>
+        <p>Type any topic and AI generates a visual mind map of related concepts, subtopics, and their connections.</p>
+        <div class="tool-launch">
+          <span class="tool-tag" style="background:rgba(56,189,248,0.1);color:#38bdf8">Visual AI</span>
+          <button class="btn-tool" style="background:linear-gradient(135deg,#38bdf8,#0ea5e9);color:#fff">Map It →</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="section-title" id="aiTutorSection" style="margin-bottom:1rem">💬 AI Study Assistant — Ask Anything</p>
+    <div style="display:grid;grid-template-columns:1fr 300px;gap:1.5rem;align-items:start">
+      <div class="ai-chat-box">
+        <div class="ai-chat-header">
+          <div class="ai-indicator"></div>
+          <div>
+            <div style="font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:700">LeapStart AI Tutor</div>
+            <div style="font-size:0.7rem;color:var(--text-dim)">Powered by Claude · Always ready to help</div>
+          </div>
+        </div>
+        <div class="ai-messages" id="aiMessages">
+          <div class="ai-msg bot">👋 Hi! I'm your LeapStart AI Study Tutor. Ask me anything about your subjects — DSA, Web Dev, ML, DBMS, Cybersecurity, or Cloud Computing!</div>
+          <div class="ai-msg bot">💡 <b>Quick tip:</b> Your attendance in Database Management is at 68%. Need help catching up? I can summarize missed topics!</div>
+        </div>
+        <div class="ai-input-row">
+          <input type="text" id="aiInput" placeholder="Ask your AI tutor... e.g. explain binary trees" onkeydown="if(event.key==='Enter')sendAI()"/>
+          <button class="ai-send" onclick="sendAI()">➤</button>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0.75rem">
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.1rem">
+          <div style="font-family:'Syne',sans-serif;font-size:0.78rem;font-weight:700;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:0.8rem">Quick Prompts</div>
+          <div style="display:flex;flex-direction:column;gap:0.4rem">
+            <button onclick="quickPrompt('Explain binary search trees with examples')" style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:0.5rem 0.75rem;color:var(--text-dim);font-family:'DM Sans',sans-serif;font-size:0.78rem;text-align:left;cursor:pointer;transition:all 0.15s" onmouseover="this.style.borderColor='#6c63ff'" onmouseout="this.style.borderColor='var(--border)'">🧮 Explain Binary Search Trees</button>
+            <button onclick="quickPrompt('What is gradient descent in ML?')" style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:0.5rem 0.75rem;color:var(--text-dim);font-family:'DM Sans',sans-serif;font-size:0.78rem;text-align:left;cursor:pointer;transition:all 0.15s" onmouseover="this.style.borderColor='#00d4aa'" onmouseout="this.style.borderColor='var(--border)'">🧠 What is Gradient Descent?</button>
+            <button onclick="quickPrompt('Explain SQL joins with examples')" style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:0.5rem 0.75rem;color:var(--text-dim);font-family:'DM Sans',sans-serif;font-size:0.78rem;text-align:left;cursor:pointer;transition:all 0.15s" onmouseover="this.style.borderColor='#ff6b6b'" onmouseout="this.style.borderColor='var(--border)'">🗄️ Explain SQL Joins</button>
+            <button onclick="quickPrompt('What is cloud elasticity in cloud computing?')" style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:0.5rem 0.75rem;color:var(--text-dim);font-family:'DM Sans',sans-serif;font-size:0.78rem;text-align:left;cursor:pointer;transition:all 0.15s" onmouseover="this.style.borderColor='#38bdf8'" onmouseout="this.style.borderColor='var(--border)'">☁️ Cloud Elasticity Explained</button>
+            <button onclick="quickPrompt('What is XSS attack in cybersecurity?')" style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:0.5rem 0.75rem;color:var(--text-dim);font-family:'DM Sans',sans-serif;font-size:0.78rem;text-align:left;cursor:pointer;transition:all 0.15s" onmouseover="this.style.borderColor='#a78bfa'" onmouseout="this.style.borderColor='var(--border)'">🔐 XSS Attacks in Cybersecurity</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     MODAL — ADD CALENDAR EVENT
+═══════════════════════════════════════ -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <h3>📌 Add New Event</h3>
+    <div class="form-group">
+      <label>Event Title</label>
+      <input type="text" id="evTitle" placeholder="e.g. DSA Quiz, ML Assignment Due..."/>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem">
+      <div class="form-group">
+        <label>Date</label>
+        <input type="date" id="evDate"/>
+      </div>
+      <div class="form-group">
+        <label>Time</label>
+        <input type="time" id="evTime"/>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Category</label>
+      <select id="evCat">
+        <option value="purple">📚 Class / Lecture</option>
+        <option value="yellow">📝 Quiz / Test</option>
+        <option value="red">🔴 Assignment Due</option>
+        <option value="green">🧪 Lab Session</option>
+        <option value="blue">🎉 Event / Other</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Note (optional)</label>
+      <textarea id="evNote" rows="2" placeholder="Any additional details..." style="resize:none"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-sm btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn-sm btn-primary" onclick="addEvent()">Add Event</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     MODAL — SIGN IN
+═══════════════════════════════════════ -->
+<div class="modal-overlay" id="signInModalOverlay" onclick="closeSignInOutside(event)">
+  <div class="modal">
+
+    <!-- Step 1: Login Form -->
+    <div id="signInFormContent">
+      <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;background:linear-gradient(135deg,#6c63ff,#00d4aa);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:0.25rem">LeapStart</div>
+      <h3 style="margin-bottom:0.4rem">Welcome Back 👋</h3>
+      <p style="color:var(--text-dim);font-size:0.83rem;margin-bottom:1.5rem;line-height:1.55">Sign in to continue to your dashboard and community.</p>
+
+      <div class="form-group">
+        <label>Email or Roll Number</label>
+        <input type="text" id="siEmail" placeholder="you@college.edu or 21CSE045"/>
+      </div>
+
+      <div class="form-group" style="position:relative">
+        <label>Password</label>
+        <input type="password" id="siPass" placeholder="Enter your password" onkeydown="if(event.key==='Enter')submitSignIn()"/>
+        <span onclick="toggleSIPassword()" style="position:absolute;right:0.9rem;bottom:0.65rem;cursor:pointer;font-size:0.8rem;color:var(--text-dim);user-select:none" id="siPassToggle">Show</span>
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;margin-top:-0.5rem;margin-bottom:1rem">
+        <span onclick="showForgotPassword()" style="font-size:0.78rem;color:var(--accent);cursor:pointer;font-family:'Syne',sans-serif;font-weight:600">Forgot password?</span>
+      </div>
+
+      <div id="signInError" style="display:none;background:rgba(255,107,107,0.1);border:1px solid rgba(255,107,107,0.3);border-radius:8px;padding:0.6rem 0.9rem;font-size:0.8rem;color:#ff6b6b;margin-bottom:0.75rem"></div>
+
+      <button class="btn-sm btn-primary" onclick="submitSignIn()" style="width:100%;padding:0.65rem;font-size:0.88rem">Sign In →</button>
+
+      <div style="text-align:center;margin-top:1.25rem;font-size:0.8rem;color:var(--text-dim)">
+        Don't have an account?
+        <span onclick="switchToJoin()" style="color:var(--accent);cursor:pointer;font-family:'Syne',sans-serif;font-weight:600;margin-left:0.25rem">Join Community</span>
+      </div>
+    </div>
+
+    <!-- Forgot Password View -->
+    <div id="forgotPassContent" style="display:none">
+      <h3 style="margin-bottom:0.4rem">Reset Password 🔑</h3>
+      <p style="color:var(--text-dim);font-size:0.83rem;margin-bottom:1.5rem;line-height:1.55">Enter your college email and we'll send you a reset link.</p>
+
+      <div class="form-group">
+        <label>College Email</label>
+        <input type="email" id="siResetEmail" placeholder="you@college.edu"/>
+      </div>
+
+      <div id="resetError" style="display:none;background:rgba(255,107,107,0.1);border:1px solid rgba(255,107,107,0.3);border-radius:8px;padding:0.6rem 0.9rem;font-size:0.8rem;color:#ff6b6b;margin-bottom:0.75rem"></div>
+      <div id="resetSuccess" style="display:none;background:rgba(0,212,170,0.08);border:1px solid rgba(0,212,170,0.25);border-radius:8px;padding:0.6rem 0.9rem;font-size:0.8rem;color:#00d4aa;margin-bottom:0.75rem"></div>
+
+      <div class="modal-actions">
+        <button class="btn-sm btn-ghost" onclick="showSignInForm()">← Back</button>
+        <button class="btn-sm btn-primary" onclick="submitReset()">Send Reset Link</button>
+      </div>
+    </div>
+
+    <!-- Step 2: Signed In Success -->
+    <div id="signInSuccess" class="join-success" style="display:none">
+      <span class="success-icon">✅</span>
+      <h3 style="color:var(--accent)">Signed In!</h3>
+      <p>Welcome back, <span id="siWelcomeName" style="color:var(--text);font-weight:600"></span>!<br>Your dashboard is ready.</p>
+      <button class="btn-sm btn-primary" onclick="closeSignInModal()" style="width:100%;padding:0.6rem;margin-top:1rem">Go to Dashboard →</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     MODAL — JOIN COMMUNITY (NEW)
+═══════════════════════════════════════ -->
+<div class="modal-overlay" id="joinModalOverlay" onclick="closeJoinOutside(event)">
+  <div class="modal">
+
+    <!-- Step 1: Registration Form -->
+    <div id="joinFormContent">
+      <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;background:linear-gradient(135deg,#6c63ff,#00d4aa);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:0.25rem">LeapStart</div>
+      <h3 style="margin-bottom:0.4rem">Join the Community 🚀</h3>
+      <p style="color:var(--text-dim);font-size:0.83rem;margin-bottom:1.5rem;line-height:1.55">Connect with 248 students, track your attendance, and access AI-powered study tools.</p>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" id="jFirst" placeholder="Eswar"/>
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" id="jLast" placeholder="Kumar"/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>College Email</label>
+        <input type="email" id="jEmail" placeholder="you@college.edu"/>
+      </div>
+
+      <div class="form-group">
+        <label>Roll Number</label>
+        <input type="text" id="jRoll" placeholder="e.g. 21CSE045"/>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem">
+        <div class="form-group">
+          <label>Department</label>
+          <select id="jDept">
+            <option>Computer Science</option>
+            <option>Electronics</option>
+            <option>Mechanical</option>
+            <option>Civil</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Year</label>
+          <select id="jYear">
+            <option>1st Year</option>
+            <option>2nd Year</option>
+            <option selected>3rd Year</option>
+            <option>4th Year</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="jPass" placeholder="Create a password"/>
+      </div>
+
+      <div id="joinError" style="display:none;background:rgba(255,107,107,0.1);border:1px solid rgba(255,107,107,0.3);border-radius:8px;padding:0.6rem 0.9rem;font-size:0.8rem;color:#ff6b6b;margin-bottom:0.75rem"></div>
+
+      <div class="modal-actions" style="margin-top:1rem">
+        <button class="btn-sm btn-ghost" onclick="closeJoinModal()">Cancel</button>
+        <button class="btn-sm btn-primary" onclick="submitJoin()">Join Community →</button>
+      </div>
+
+      <p class="join-terms">By joining you agree to our <a href="#">Terms of Service</a> and <a href="#">Community Guidelines</a>.</p>
+    </div>
+
+    <!-- Step 2: Success State -->
+    <div id="joinSuccess" class="join-success" style="display:none">
+      <span class="success-icon">🎉</span>
+      <h3>Welcome to LeapStart!</h3>
+      <p>You're now part of a community of 249 students.<br>Check your email for your login credentials and onboarding guide.</p>
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:1rem;margin-bottom:1.5rem;text-align:left">
+        <div style="font-family:'Syne',sans-serif;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-dim);margin-bottom:0.6rem">What's next?</div>
+        <div style="font-size:0.82rem;color:var(--text-dim);display:flex;flex-direction:column;gap:0.4rem">
+          <div>✅ Explore the <b style="color:var(--text)">Dashboard</b> to see your subjects</div>
+          <div>💬 Say hi in <b style="color:var(--text)">#general</b> chat</div>
+          <div>🤖 Try the <b style="color:var(--text)">AI Study Tutor</b> for your next topic</div>
+        </div>
+      </div>
+      <button class="btn-sm btn-primary" onclick="closeJoinModal()" style="width:100%;padding:0.6rem">Go to Dashboard →</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ─── PAGE NAVIGATION ───
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
+  document.querySelectorAll('.nav-links a').forEach(function(a) { a.classList.remove('active'); });
+  document.getElementById('page-' + id).classList.add('active');
+  document.getElementById('nav-' + id).classList.add('active');
+  if (id === 'calendar') renderCalendar();
+}
+
+// ─── CALENDAR STATE ───
+var today    = new Date();
+var curYear  = today.getFullYear();
+var curMonth = today.getMonth();
+var selectedDay = null;
+
+var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+var WDAYS  = ['Su','Mo','Tu','We','Th','Fr','Sa'];
+
+var events = {
+  '2026-3-3':  [{ title: 'DSA Lecture', type: 'purple', time: '10:00' }],
+  '2026-3-5':  [{ title: 'ML Lab Session', type: 'green', time: '14:00' }, { title: 'Web Dev Class', type: 'purple', time: '11:00' }],
+  '2026-3-7':  [{ title: 'DBMS Assignment Due', type: 'red', time: '23:59' }],
+  '2026-3-10': [{ title: 'Cyber Security Quiz', type: 'yellow', time: '11:00' }],
+  '2026-3-12': [{ title: 'Cloud Computing Lab', type: 'green', time: '09:00' }],
+  '2026-3-14': [{ title: 'Mid-Semester Exams Begin', type: 'blue', time: '09:00' }],
+  '2026-3-17': [{ title: 'DSA Mid Exam', type: 'yellow', time: '10:00' }, { title: 'ML Assignment Due', type: 'red', time: '18:00' }],
+  '2026-3-19': [{ title: 'Web Dev Project Review', type: 'blue', time: '14:00' }],
+  '2026-3-21': [{ title: 'DBMS Mid Exam', type: 'yellow', time: '10:00' }],
+  '2026-3-24': [{ title: 'Cloud Computing Lecture', type: 'purple', time: '09:00' }],
+  '2026-3-26': [{ title: 'Cyber Security Lab', type: 'green', time: '14:00' }],
+  '2026-3-28': [{ title: 'Today — DSA Lecture', type: 'purple', time: '10:00' }, { title: 'Community Event', type: 'blue', time: '17:00' }],
+  '2026-3-31': [{ title: 'Semester End Review', type: 'blue', time: '11:00' }],
+};
+
+function eventKey(y, m, d) { return y + '-' + (m + 1) + '-' + d; }
+
+function typeClass(t) {
+  var map = { purple:'ev-purple', green:'ev-green', yellow:'ev-yellow', red:'ev-red', blue:'ev-blue' };
+  return map[t] || 'ev-purple';
+}
+
+function dotColor(t) {
+  var map = { purple:'#6c63ff', green:'#00d4aa', yellow:'#ffd166', red:'#ff6b6b', blue:'#38bdf8' };
+  return map[t] || '#6c63ff';
+}
+
+function renderCalendar() {
+  renderMainCal();
+  renderMiniCal();
+  renderUpcoming();
+}
+
+function renderMainCal() {
+  document.getElementById('calMonthYear').textContent = MONTHS[curMonth] + ' ' + curYear;
+  var firstDay    = new Date(curYear, curMonth, 1).getDay();
+  var daysInMonth = new Date(curYear, curMonth + 1, 0).getDate();
+  var daysInPrev  = new Date(curYear, curMonth, 0).getDate();
+  var totalCells  = Math.ceil((firstDay + daysInMonth) / 7) * 7;
+  var html = '';
+
+  for (var i = 0; i < totalCells; i++) {
+    var day, month = curMonth, year = curYear, isOther = false;
+    if (i < firstDay) {
+      day = daysInPrev - firstDay + 1 + i;
+      month = curMonth - 1; year = curYear;
+      if (month < 0) { month = 11; year--; }
+      isOther = true;
+    } else if (i - firstDay >= daysInMonth) {
+      day = i - firstDay - daysInMonth + 1;
+      month = curMonth + 1; year = curYear;
+      if (month > 11) { month = 0; year++; }
+      isOther = true;
+    } else {
+      day = i - firstDay + 1;
+    }
+
+    var isToday    = !isOther && day === today.getDate() && curMonth === today.getMonth() && curYear === today.getFullYear();
+    var isSelected = selectedDay !== null && !isOther && day === selectedDay;
+    var key        = eventKey(year, month, day);
+    var dayEvents  = events[key] || [];
+
+    var cls = 'cal-day';
+    if (isOther)    cls += ' other-month';
+    if (isToday)    cls += ' today';
+    if (isSelected) cls += ' selected';
+
+    var evHtml = dayEvents.slice(0, 2).map(function(e) {
+      return '<div class="cal-event ' + typeClass(e.type) + '">' + e.title + '</div>';
+    }).join('');
+    if (dayEvents.length > 2) {
+      evHtml += '<div class="cal-event" style="color:var(--text-dim);background:transparent;font-size:0.6rem">+' + (dayEvents.length - 2) + ' more</div>';
+    }
+
+    html += '<div class="' + cls + '" onclick="selectDay(' + day + ',' + month + ',' + year + ',' + isOther + ')">'
+          + '<div class="day-num">' + day + '</div>' + evHtml + '</div>';
+  }
+
+  document.getElementById('calDays').innerHTML = html;
+}
+
+function renderMiniCal() {
+  document.getElementById('miniMonthYear').textContent = MONTHS[curMonth].slice(0,3) + ' ' + curYear;
+  var firstDay    = new Date(curYear, curMonth, 1).getDay();
+  var daysInMonth = new Date(curYear, curMonth + 1, 0).getDate();
+  var daysInPrev  = new Date(curYear, curMonth, 0).getDate();
+  var totalCells  = Math.ceil((firstDay + daysInMonth) / 7) * 7;
+  var html = WDAYS.map(function(d) { return '<div class="mini-wd">' + d + '</div>'; }).join('');
+
+  for (var i = 0; i < totalCells; i++) {
+    var day, year = curYear, month = curMonth, isOther = false;
+    if (i < firstDay) { day = daysInPrev - firstDay + 1 + i; isOther = true; }
+    else if (i - firstDay >= daysInMonth) { day = i - firstDay - daysInMonth + 1; isOther = true; }
+    else { day = i - firstDay + 1; }
+
+    var isToday = !isOther && day === today.getDate() && curMonth === today.getMonth() && curYear === today.getFullYear();
+    var key     = eventKey(year, month, day);
+    var hasEv   = !isOther && events[key] && events[key].length > 0;
+
+    var cls = 'mini-day';
+    if (isOther) cls += ' other';
+    if (isToday) cls += ' today';
+    if (hasEv)   cls += ' has-event';
+
+    html += '<div class="' + cls + '" onclick="selectDay(' + day + ',' + curMonth + ',' + curYear + ',' + isOther + ')">' + day + '</div>';
+  }
+
+  document.getElementById('miniGrid').innerHTML = html;
+}
+
+function renderUpcoming() {
+  var container  = document.getElementById('upcomingEvents');
+  var upcoming   = [];
+  var todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+
+  Object.keys(events).forEach(function(key) {
+    var parts = key.split('-').map(Number);
+    var y = parts[0], m = parts[1], d = parts[2];
+    var date = new Date(y, m - 1, d);
+    if (date >= todayStart) {
+      events[key].forEach(function(e) {
+        upcoming.push(Object.assign({}, e, { date: date, label: MONTHS[m-1].slice(0,3) + ' ' + d }));
+      });
+    }
+  });
+
+  upcoming.sort(function(a, b) { return a.date - b.date; });
+
+  if (upcoming.length === 0) {
+    container.innerHTML = '<div style="color:var(--text-dim);font-size:0.8rem;text-align:center;padding:1rem">No upcoming events</div>';
+    return;
+  }
+
+  container.innerHTML = upcoming.slice(0, 6).map(function(e) {
+    return '<div class="event-item">'
+      + '<div class="event-dot" style="background:' + dotColor(e.type) + '"></div>'
+      + '<div class="event-info">'
+      + '<div class="ev-title">' + e.title + '</div>'
+      + '<div class="ev-time">' + e.label + ' · ' + (e.time || 'All day') + '</div>'
+      + '</div></div>';
+  }).join('');
+}
+
+function selectDay(day, month, year, isOther) {
+  if (isOther) { curMonth = month; curYear = year; selectedDay = day; renderCalendar(); return; }
+  selectedDay = day;
+  renderMainCal();
+
+  var key       = eventKey(curYear, curMonth, day);
+  var dayEvents = events[key] || [];
+  var container = document.getElementById('upcomingEvents');
+  var label     = document.getElementById('selectedDateLabel');
+  label.textContent = MONTHS[curMonth].slice(0,3) + ' ' + day;
+
+  if (dayEvents.length === 0) {
+    container.innerHTML = '<div style="color:var(--text-dim);font-size:0.8rem;text-align:center;padding:1rem">No events this day</div>';
+    return;
+  }
+
+  container.innerHTML = dayEvents.map(function(e) {
+    return '<div class="event-item">'
+      + '<div class="event-dot" style="background:' + dotColor(e.type) + '"></div>'
+      + '<div class="event-info">'
+      + '<div class="ev-title">' + e.title + '</div>'
+      + '<div class="ev-time">' + (e.time || 'All day') + '</div>'
+      + '</div></div>';
+  }).join('');
+}
+
+function changeMonth(dir) {
+  curMonth += dir;
+  if (curMonth > 11) { curMonth = 0; curYear++; }
+  if (curMonth < 0)  { curMonth = 11; curYear--; }
+  selectedDay = null;
+  renderCalendar();
+}
+
+function goToday() {
+  curMonth = today.getMonth();
+  curYear  = today.getFullYear();
+  selectedDay = today.getDate();
+  renderCalendar();
+}
+
+// ─── CALENDAR EVENT MODAL ───
+function openModal() {
+  var todayStr = today.toISOString().split('T')[0];
+  document.getElementById('evDate').value  = todayStr;
+  document.getElementById('evTime').value  = '09:00';
+  document.getElementById('evTitle').value = '';
+  document.getElementById('evNote').value  = '';
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+function addEvent() {
+  var title = document.getElementById('evTitle').value.trim();
+  var date  = document.getElementById('evDate').value;
+  var time  = document.getElementById('evTime').value;
+  var cat   = document.getElementById('evCat').value;
+  if (!title || !date) { alert('Please enter a title and date.'); return; }
+
+  var parts = date.split('-').map(Number);
+  var y = parts[0], m = parts[1], d = parts[2];
+  var key = y + '-' + m + '-' + d;
+  if (!events[key]) events[key] = [];
+  events[key].push({ title: title, type: cat, time: time });
+  closeModal();
+  renderCalendar();
+}
+
+// ─── JOIN COMMUNITY MODAL ───
+function openJoinModal() {
+  document.getElementById('joinFormContent').style.display = 'block';
+  document.getElementById('joinSuccess').style.display    = 'none';
+  document.getElementById('joinError').style.display      = 'none';
+  // Clear fields
+  ['jFirst','jLast','jEmail','jRoll','jPass'].forEach(function(id) {
+    document.getElementById(id).value = '';
+    document.getElementById(id).style.borderColor = '';
+  });
+  document.getElementById('joinModalOverlay').classList.add('open');
+}
+
+function closeJoinModal() {
+  document.getElementById('joinModalOverlay').classList.remove('open');
+}
+
+function closeJoinOutside(e) {
+  if (e.target === document.getElementById('joinModalOverlay')) closeJoinModal();
+}
+
+function submitJoin() {
+  var first = document.getElementById('jFirst').value.trim();
+  var last  = document.getElementById('jLast').value.trim();
+  var email = document.getElementById('jEmail').value.trim();
+  var roll  = document.getElementById('jRoll').value.trim();
+  var pass  = document.getElementById('jPass').value.trim();
+
+  var errEl = document.getElementById('joinError');
+
+  // Reset borders
+  ['jFirst','jLast','jEmail','jRoll','jPass'].forEach(function(id) {
+    document.getElementById(id).style.borderColor = '';
+  });
+
+  // Validation
+  if (!first || !last || !email || !roll || !pass) {
+    var missing = [];
+    if (!first) { document.getElementById('jFirst').style.borderColor = '#ff6b6b'; missing.push('First Name'); }
+    if (!last)  { document.getElementById('jLast').style.borderColor  = '#ff6b6b'; missing.push('Last Name'); }
+    if (!email) { document.getElementById('jEmail').style.borderColor = '#ff6b6b'; missing.push('Email'); }
+    if (!roll)  { document.getElementById('jRoll').style.borderColor  = '#ff6b6b'; missing.push('Roll Number'); }
+    if (!pass)  { document.getElementById('jPass').style.borderColor  = '#ff6b6b'; missing.push('Password'); }
+    errEl.textContent = '⚠ Please fill in: ' + missing.join(', ');
+    errEl.style.display = 'block';
+    return;
+  }
+
+  // Basic email check
+  if (email.indexOf('@') === -1 || email.indexOf('.') === -1) {
+    document.getElementById('jEmail').style.borderColor = '#ff6b6b';
+    errEl.textContent = '⚠ Please enter a valid email address.';
+    errEl.style.display = 'block';
+    return;
+  }
+
+  if (pass.length < 6) {
+    document.getElementById('jPass').style.borderColor = '#ff6b6b';
+    errEl.textContent = '⚠ Password must be at least 6 characters.';
+    errEl.style.display = 'block';
+    return;
+  }
+
+  // Success
+  document.getElementById('joinFormContent').style.display = 'none';
+  document.getElementById('joinSuccess').style.display     = 'block';
+}
+
+// ─── CHAT ───
+function switchChannel(el, name) {
+  document.querySelectorAll('.channel').forEach(function(c) { c.classList.remove('active'); });
+  el.classList.add('active');
+  document.getElementById('channel-name').textContent = '# ' + name;
+}
+
+function sendMsg() {
+  var input = document.getElementById('chatInput');
+  var val   = input.value.trim();
+  if (!val) return;
+  var msgs = document.getElementById('messages');
+  var div  = document.createElement('div');
+  div.className = 'message own';
+  var t = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  div.innerHTML =
+    '<div class="msg-avatar" style="background:linear-gradient(135deg,#38bdf8,#0ea5e9)">ME</div>'
+    + '<div class="msg-content">'
+    + '<div class="author">You <span class="time">' + t + '</span></div>'
+    + '<div class="msg-bubble own">' + val.replace(/</g,'&lt;').replace(/>/g,'&gt;') + '</div>'
+    + '</div>';
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+  input.value = '';
+}
+
+// ─── AI CHAT ───
+var aiResponses = {
+  'binary':   '🌳 A Binary Search Tree (BST) is a tree where each node has at most two children. The left child is always smaller than the parent, and the right child is always larger. This property makes search operations O(log n) on average. Operations: Insert, Search, Delete — all O(h) where h is height.',
+  'gradient': '📉 Gradient Descent minimizes the loss function in ML. Formula: θ = θ − α∇J(θ), where α is the learning rate. Types: (1) Batch GD — uses full dataset per update, (2) Stochastic GD — uses one sample, (3) Mini-Batch GD — uses small batches. Mini-Batch is most commonly used in practice.',
+  'sql':      '🔗 SQL Joins combine rows from multiple tables: INNER JOIN returns only matching rows, LEFT JOIN returns all rows from left + matching from right (nulls for no match), RIGHT JOIN is the reverse, FULL OUTER JOIN returns all rows from both with nulls where there\'s no match.',
+  'cloud':    '☁️ Cloud Elasticity is the ability to automatically scale resources up or down based on demand. Example: AWS Auto Scaling adds EC2 instances during traffic spikes and removes them when demand drops — you only pay for what you use.',
+  'xss':      '🔐 Cross-Site Scripting (XSS) injects malicious scripts into trusted websites. Three types: Stored (persisted in DB), Reflected (in URL/query), DOM-based (client-side only). Prevention: validate/sanitize all inputs, use Content Security Policy (CSP) headers, encode outputs.',
+  'default':  '🤔 Great question! I can help with DSA (trees, graphs, sorting, DP), Machine Learning (regression, classification, neural nets), DBMS (SQL, normalization, transactions), Web Dev (HTML/CSS/JS, React), Cloud Computing, and Cybersecurity. What topic would you like to explore?'
+};
+
+function getAIResponse(msg) {
+  var m = msg.toLowerCase();
+  if (m.indexOf('binary') > -1 || m.indexOf('bst') > -1 || m.indexOf('tree') > -1) return aiResponses['binary'];
+  if (m.indexOf('gradient') > -1 || m.indexOf('descent') > -1 || m.indexOf('ml') > -1 || m.indexOf('machine') > -1) return aiResponses['gradient'];
+  if (m.indexOf('sql') > -1 || m.indexOf('join') > -1 || m.indexOf('database') > -1 || m.indexOf('dbms') > -1) return aiResponses['sql'];
+  if (m.indexOf('cloud') > -1 || m.indexOf('elastic') > -1) return aiResponses['cloud'];
+  if (m.indexOf('xss') > -1 || m.indexOf('cyber') > -1 || m.indexOf('security') > -1) return aiResponses['xss'];
+  return aiResponses['default'];
+}
+
+function sendAI() {
+  var input = document.getElementById('aiInput');
+  var val   = input.value.trim();
+  if (!val) return;
+
+  var msgs    = document.getElementById('aiMessages');
+  var userDiv = document.createElement('div');
+  userDiv.className   = 'ai-msg user';
+  userDiv.textContent = val;
+  msgs.appendChild(userDiv);
+  input.value = '';
+
+  var typing = document.createElement('div');
+  typing.className   = 'ai-msg bot';
+  typing.textContent = '⏳ Thinking...';
+  msgs.appendChild(typing);
+  msgs.scrollTop = msgs.scrollHeight;
+
+  var response = getAIResponse(val);
+  setTimeout(function() {
+    typing.textContent = response;
+    msgs.scrollTop = msgs.scrollHeight;
+  }, 900);
+}
+
+function quickPrompt(txt) {
+  document.getElementById('aiInput').value = txt;
+  sendAI();
+}
+
+function scrollToAI() {
+  var el = document.getElementById('aiTutorSection');
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
+}
+
+// ─── SIGN IN MODAL ───
+function openSignInModal() {
+  showSignInForm();
+  document.getElementById('signInError').style.display = 'none';
+  document.getElementById('siEmail').value = '';
+  document.getElementById('siPass').value  = '';
+  document.getElementById('signInModalOverlay').classList.add('open');
+}
+
+function closeSignInModal() {
+  document.getElementById('signInModalOverlay').classList.remove('open');
+}
+
+function closeSignInOutside(e) {
+  if (e.target === document.getElementById('signInModalOverlay')) closeSignInModal();
+}
+
+function showSignInForm() {
+  document.getElementById('signInFormContent').style.display = 'block';
+  document.getElementById('forgotPassContent').style.display = 'none';
+  document.getElementById('signInSuccess').style.display     = 'none';
+}
+
+function showForgotPassword() {
+  document.getElementById('signInFormContent').style.display = 'none';
+  document.getElementById('forgotPassContent').style.display = 'block';
+  document.getElementById('siResetEmail').value = '';
+  document.getElementById('resetError').style.display   = 'none';
+  document.getElementById('resetSuccess').style.display = 'none';
+}
+
+function toggleSIPassword() {
+  var inp = document.getElementById('siPass');
+  var lbl = document.getElementById('siPassToggle');
+  if (inp.type === 'password') { inp.type = 'text';     lbl.textContent = 'Hide'; }
+  else                         { inp.type = 'password'; lbl.textContent = 'Show'; }
+}
+
+function submitSignIn() {
+  var email = document.getElementById('siEmail').value.trim();
+  var pass  = document.getElementById('siPass').value.trim();
+  var errEl = document.getElementById('signInError');
+
+  document.getElementById('siEmail').style.borderColor = '';
+  document.getElementById('siPass').style.borderColor  = '';
+
+  if (!email || !pass) {
+    if (!email) document.getElementById('siEmail').style.borderColor = '#ff6b6b';
+    if (!pass)  document.getElementById('siPass').style.borderColor  = '#ff6b6b';
+    errEl.textContent    = '⚠ Please enter your email/roll number and password.';
+    errEl.style.display  = 'block';
+    return;
+  }
+
+  if (pass.length < 4) {
+    document.getElementById('siPass').style.borderColor = '#ff6b6b';
+    errEl.textContent   = '⚠ Password looks too short. Please try again.';
+    errEl.style.display = 'block';
+    return;
+  }
+
+  // Extract a display name from email
+  var name = email.indexOf('@') > -1
+    ? email.split('@')[0].replace(/[._]/g,' ').replace(/\b\w/g, function(c){ return c.toUpperCase(); })
+    : email;
+
+  document.getElementById('siWelcomeName').textContent    = name;
+  document.getElementById('signInFormContent').style.display = 'none';
+  document.getElementById('signInSuccess').style.display     = 'block';
+}
+
+function submitReset() {
+  var email  = document.getElementById('siResetEmail').value.trim();
+  var errEl  = document.getElementById('resetError');
+  var succEl = document.getElementById('resetSuccess');
+
+  errEl.style.display  = 'none';
+  succEl.style.display = 'none';
+  document.getElementById('siResetEmail').style.borderColor = '';
+
+  if (!email || email.indexOf('@') === -1) {
+    document.getElementById('siResetEmail').style.borderColor = '#ff6b6b';
+    errEl.textContent   = '⚠ Please enter a valid email address.';
+    errEl.style.display = 'block';
+    return;
+  }
+
+  succEl.textContent   = '✅ Reset link sent to ' + email + '. Check your inbox!';
+  succEl.style.display = 'block';
+  document.getElementById('siResetEmail').value = '';
+}
+
+function switchToJoin() {
+  closeSignInModal();
+  setTimeout(openJoinModal, 200);
+}
+
+// ─── INIT ───
+goToday();
+</script>
+</body>
+</html>
